@@ -86,7 +86,7 @@ if(form){
     const w=picks.filter(p=>p.getAttribute('aria-pressed')==='true').map(p=>p.textContent);
     let t='Hi ONE DIGITAL'+(n?', this is '+n:'')+(b?' from '+b:'')+'. ';
     t+=w.length?'I am interested in: '+w.join(', ')+'. ':'';t+='Please send me my free growth plan.';
-    out.href='https://wa.me/260779017002?text='+encodeURIComponent(t);};
+    out.href='https://wa.me/260966542470?text='+encodeURIComponent(t);};
   picks.forEach(p=>p.addEventListener('click',()=>{p.setAttribute('aria-pressed',p.getAttribute('aria-pressed')!=='true');build()}));
   form.addEventListener('input',build);form.addEventListener('submit',e=>e.preventDefault());build();
 }
