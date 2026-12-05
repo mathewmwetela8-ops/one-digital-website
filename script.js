@@ -92,3 +92,29 @@ if(form){
 }
 const y=d.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
 }
+{
+const d=document;
+/* offline simulator */
+const sim=d.getElementById('sim');
+if(sim){
+  const net=sim.querySelector('.net'),st=sim.querySelector('.st'),stt=sim.querySelector('.stt'),ul=sim.querySelector('ul'),lbl=net.querySelector('.lbl');
+  const items=[['Bread x2','K 36'],['Cooking oil 2L','K 95'],['Airtime','K 20'],['Sugar 2kg','K 52'],['Soap','K 18'],['Mealie meal','K 185']];let k=0;
+  const sync=()=>{ul.querySelectorAll('span.wait').forEach((s,i)=>setTimeout(()=>{s.textContent='Synced ✓';s.className='ok'},250*(i+1)))};
+  net.addEventListener('click',()=>{const on=net.getAttribute('aria-pressed')!=='true';net.setAttribute('aria-pressed',on);lbl.textContent=on?'Online':'Offline';
+    st.classList.toggle('on',on);stt.textContent=on?'Back online. Everything is updating.':'No network. Sales are saved on your phone.';if(on)sync()});
+  sim.querySelector('[data-sale]').addEventListener('click',()=>{const e=ul.querySelector('.empty');if(e)e.remove();
+    const [n,p]=items[k++%items.length];const li=d.createElement('li');const on=net.getAttribute('aria-pressed')==='true';
+    li.innerHTML='<b></b><span></span>';li.querySelector('b').textContent=n+' · '+p;const sp=li.querySelector('span');
+    if(on){sp.textContent='Synced ✓';sp.className='ok'}else{sp.textContent='Saved offline';sp.className='wait'}
+    ul.prepend(li);while(ul.children.length>4)ul.lastElementChild.remove()});
+}
+/* faq search */
+const fs=d.querySelector('.faqsearch');
+if(fs){
+  const qs=[...d.querySelectorAll('details.q')],gs=[...d.querySelectorAll('.faqgrp')],nm=d.querySelector('.nomatch');
+  fs.addEventListener('input',()=>{const t=fs.value.trim().toLowerCase();let any=false;
+    qs.forEach(q=>{const m=!t||q.textContent.toLowerCase().includes(t);q.hidden=!m;if(t&&m)q.open=true;if(!t)q.open=false;any=any||m});
+    gs.forEach(g=>g.hidden=!g.querySelector('details.q:not([hidden])'));nm.style.display=any?'none':'block'});
+  if(location.hash){const g=d.getElementById(location.hash.slice(1));const f=g&&g.querySelector('details');if(f)f.open=true}
+}
+}
