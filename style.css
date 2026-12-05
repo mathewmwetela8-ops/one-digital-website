@@ -373,3 +373,21 @@ details.q[hidden],.faqgrp[hidden]{display:none}
 .reels-band.top h2{font-size:clamp(28px,3.4vw,40px)}
 .reels-band.top .reels{max-width:1080px;margin-left:auto;margin-right:auto}
 @media(max-width:600px){.reels-band.top .reels{margin:0 calc(-1*max(5vw,18px))}.reels-band.top .reel{flex-basis:72%}}
+/* phones: all four tiles visible, 2x2, nothing cut off */
+@media(max-width:600px){
+ .reels,.reels-band.top .reels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible;margin:0;padding:0}
+ .reel,.reels-band.top .reel{flex:none;padding:4px;border-radius:20px}
+ .reel::before{height:9px;top:2px}
+ .rin{border-radius:16px;aspect-ratio:9/14}
+ .rchip{left:6px;top:6px;font-size:10.5px;padding:4px 8px 4px 4px;gap:4px;max-width:calc(100% - 12px);white-space:nowrap;overflow:hidden}
+ .rchip svg{width:12px;height:12px;padding:2px}
+ .rfoot{padding:8px 7px 7px;gap:6px}
+ .rfoot h3{font-size:13px;line-height:1.15}
+ .rbtns{gap:5px}
+ .rbtns .btn{min-height:32px;font-size:12px;padding:0 6px;gap:5px}
+ .rbtns .btn svg{width:14px;height:14px}
+ .reels-band.top{padding-top:14px}
+ .reels-band.top .head{margin-bottom:12px}
+ .reels-band.top h2{font-size:26px}
+ .reel:hover{transform:none}
+}
