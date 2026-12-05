@@ -335,3 +335,8 @@ details.q[hidden],.faqgrp[hidden]{display:none}
 .faqtools .btn{min-height:40px;padding:0 16px;font-size:14px}
 .mist .chips span{background:#fff}
 .sim li.empty{background:none;display:block;animation:none}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px}
+.price b{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--eg);white-space:nowrap}
+.price span{font-size:14px;font-weight:600;color:var(--muted)}
+.price.big{margin-top:22px;background:#fff;border-radius:18px;padding:12px 20px;box-shadow:var(--sh);display:inline-flex}
+.price.big b{font-size:clamp(34px,4vw,44px);color:var(--lt)}
